@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>倉頡輸入法練習</title>
+<style>
+:root{--bg:#faf8f3;--card:#fff;--ink:#1a1a1a;--sub:#666;--accent:#b5451b;--accent2:#2e6da4;--green:#1a7a45;--red:#c0392b;--line:#e0ddd5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft JhengHei","PingFang TC",serif;background:var(--bg);color:var(--ink);min-height:100vh}
+header{background:var(--accent);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header h1{font-size:20px;letter-spacing:2px}
+header .tag{font-size:12px;opacity:.8;margin-top:2px}
+.sbar{display:flex;gap:12px;align-items:center;background:#fff;border-radius:10px;padding:5px 12px}
+.sbar span{font-size:13px;font-weight:700;color:var(--sub)}
+.sbar b{font-size:20px;font-weight:800;color:#fff}
+.main{max-width:960px;margin:0 auto;padding:24px 20px}
+/* news grid */
+.news-grid{display:grid;gap:14px;margin-bottom:24px}
+.nc{background:var(--card);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:18px 20px;cursor:pointer;border:2px solid transparent;transition:all .2s}
+.nc:hover{border-color:var(--accent2);transform:translateY(-1px)}
+.nc-meta{font-size:11px;color:var(--sub);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.nc-tag{background:#f0e8d8;color:var(--accent);padding:1px 8px;border-radius:10px;font-size:11px}
+.nc-cnt{margin-left:auto;color:var(--accent2);font-weight:600}
+.nc-title{font-size:16px;font-weight:700;line-height:1.5;margin-bottom:6px}
+.nc-desc{font-size:13px;color:var(--sub);line-height:1.7}
+.nc-cta{margin-top:10px;font-size:12px;color:var(--accent2);font-weight:600}
+/* practice */
+.prac{background:var(--card);border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:22px 24px;display:none}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.pt{font-size:15px;font-weight:700;color:var(--accent2)}
+.pb{display:flex;gap:8px}
+.btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-family:inherit;font-weight:700;transition:all .2s}
+.bp{background:var(--accent2);color:#fff}.bp:hover{background:#245a8a}
+.bw{background:var(--red);color:#fff}.bw:hover{background:#a93226}
+.bs{background:#e8e3d9;color:var(--ink)}.bs:hover{background:#d4cfc5}
+.prog-row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.pw{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.pf{height:100%;background:var(--accent2);border-radius:4px;transition:width .3s;width:0%}
+.pt2{font-size:12px;color:var(--sub);white-space:nowrap}
+.hint{background:#fffbec;border:1px solid #f0d67c;border-radius:8px;padding:9px 14px;font-size:13px;margin-bottom:12px;display:none}
+.hint.on{display:block}
+.cdisp{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.cb{display:flex;flex-direction:column;align-items:center;min-width:48px;padding:7px 4px;border-radius:8px;border:2px solid var(--line);background:#fafaf7;transition:all .2s}
+.cb.cur{border-color:var(--accent2);background:#eaf1fa;box-shadow:0 0 0 3px rgba(46,109,164,.15)}
+.cb.ok{border-color:var(--green);background:#edfaf3}
+.cb.err{border-color:var(--red);background:#fdecea}
+.cb .ch{font-size:22px;line-height:1.2;font-weight:600}
+.cb .cj{font-size:10px;color:var(--sub);margin-top:2px;letter-spacing:1px;font-family:monospace}
+.cb .ic{font-size:11px;margin-top:1px}
+.irow{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.irow input{flex:1;padding:11px 14px;font-size:17px;border-radius:8px;border:2px solid var(--line);font-family:monospace;outline:none;transition:border .2s;background:#fafafa;text-transform:lowercase}
+.irow input:focus{border-color:var(--accent2);background:#fff}
+.irow input.ok{border-color:var(--green);background:#f0fbf4}
+.irow input.err{border-color:var(--red);background:#fff5f5}
+.res{display:none;text-align:center;padding:24px 0}
+.res.on{display:block}
+.res .big{font-size:44px}
+.res h2{font-size:20px;margin:8px 0 6px}
+.rstats{display:flex;justify-content:center;gap:28px;margin:12px 0}
+.rstats .sn{font-size:26px;font-weight:800}
+.rstats .sl{font-size:12px;color:var(--sub)}
+.keyref{background:#f3f0eb;border-radius:10px;padding:14px 18px;margin-top:20px}
+.keyref h4{font-size:13px;margin-bottom:8px;color:var(--accent)}
+.kg{display:flex;flex-wrap:wrap;gap:5px}
+.ki{background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:11px;display:flex;align-items:center;gap:4px}
+.ki .k{font-weight:800;font-family:monospace;color:var(--accent2)}
+.ki .v{color:var(--sub)}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>⌨️ 倉頡輸入法練習</h1><div class="tag">繁體中文 · 真實新聞 · 逐字練習</div></div>
+  <div class="sbar">
+    <span>正確</span><b id="h-ok">0</b>
+    <span>練習</span><b id="h-tot">0</b>
+    <span>準確率</span><b id="h-acc">—</b>
+  </div>
+</header>
+<div class="main">
+  <div id="news-view">
+    <div class="news-grid" id="ng"></div>
+  </div>
+  <div class="prac" id="prac">
+    <div class="ph">
+      <div class="pt">⌨️ 倉頡練習</div>
+      <div class="pb">
+        <button class="btn bs" id="btn-hint">💡 提示</button>
+        <button class="btn bs" id="btn-skip">跳過</button>
+        <button class="btn bw" id="btn-stop">✕ 結束</button>
+      </div>
+    </div>
+    <div class="prog-row"><div class="pw"><div class="pf" id="pf"></div></div><div class="pt2" id="pt2">0/0</div></div>
+    <div class="hint" id="hint">當前字：<strong id="hch"></strong> &nbsp;倉頡碼：<strong id="hco"></strong> &nbsp;字根：<span id="hro"></span></div>
+    <div class="cdisp" id="cd"></div>
+    <div class="irow"><input type="text" id="inp" placeholder="輸入倉頡碼（英文字母）…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/><button class="btn bp" id="btn-ok">確認</button></div>
+    <div class="res" id="res">
+      <div class="big" id="re">🎉</div><h2 id="rt">練習完成！</h2>
+      <div class="rstats"><div><div class="sn" id="rok">0</div><div class="sl">正確</div></div><div><div class="sn" id="rwr">0</div><div class="sl">錯誤</div></div><div><div class="sn" id="rac">0%</div><div class="sl">準確率</div></div></div>
+      <button class="btn bp" onclick="restart()" style="margin-right:8px">重新練習</button>
+      <button class="btn bs" onclick="goNews()">返回新聞</button>
+    </div>
+  </div>
+  <div class="keyref" id="keyref"></div>
+</div>
+<script>
+const KR={q:'手',w:'田',e:'水',r:'口',t:'廿',y:'卜',u:'山',i:'戈',o:'人',p:'心',a:'日',s:'尸',d:'木',f:'火',g:'土',h:'竹',j:'十',k:'大',l:'中',z:'重',x:'難',c:'金',v:'女',b:'月',n:'弓',m:'一'};
+const CJ={
+'一':'m','二':'mm','三':'mmm','四':'wc','五':'mdm','六':'yh','七':'sn','八':'co','九':'kn','十':'j',
+'人':'oh','大':'k','小':'nd','中':'l','上':'ym','下':'yn','左':'ds','右':'ks','前':'tbn','後':'hne',
+'日':'a','月':'b','年':'ob','時':'agi','分':'co','秒':'hdh','今':'oin','昨':'amj','明':'ab',
+'天':'mk','地':'gb','水':'e','火':'f','山':'u','木':'d','金':'c','土':'g',
+'國':'wmr','城':'eiog','市':'yib','區':'sk','街':'holg','路':'rme','港':'etcu','灣':'ewlv',
+'是':'amb','有':'kb','來':'doo','去':'gi','說':'yrhh','看':'hqbu','想':'psh','知':'odhh','做':'ojkr',
+'用':'bq','開':'ant','關':'tbu','給':'vfom','讓':'yrlg','學':'hbnd','教':'grok','寫':'vfpa',
+'好':'vnd','新':'yxln','多':'nini','少':'fhh','快':'phqo','高':'yr','低':'opq',
+'長':'smmv','重':'hjg','輕':'qjhp','熱':'giof','冷':'imn','難':'tog','易':'wsb',
+'和':'hd','與':'hxym','但':'ojam','因':'wl','為':'iksm','所':'hsl','以':'ph','就':'yosl',
+'也':'pd','都':'gajn','只':'ri','還':'ywly','更':'mlk','最':'afd','非':'lll','很':'hpav',
+'政':'mok','府':'oid','法':'efh','律':'hchq','院':'mqlk','會':'omwj','委':'hvge','員':'bwj',
+'社':'ifg','文':'yk','化':'op','育':'yrb','科':'hdj','技':'qki','術':'hjl',
+'發':'nohj','展':'av','進':'ypkk','步':'ylm','創':'oshi','研':'mkmr','究':'mdk',
+'系':'vfd','平':'mfj','台':'ir','應':'oin','程':'hdmg','式':'ilk',
+'資':'ivbc','料':'fdhhh','訊':'yim','信':'oy','息':'ph',
+'企':'cshu','業':'tc','服':'nbme','務':'iksr','產':'hsqm','品':'rrrr',
+'場':'amh','客':'jkr','戶':'hs','者':'jka',
+'醫':'ksbr','療':'kcsk','病':'kmbp','藥':'twkl','健':'ojyg','康':'itf',
+'經':'vfmvm','濟':'emfq','貿':'boc','貨':'opmc','幣':'fbjj',
+'生':'hqm','活':'ehr','命':'omn','身':'hqi','體':'bobb',
+'心':'p','情':'qpa','思':'yp','感':'imwp','意':'ytb',
+'工':'m','作':'ojb','公':'cs','司':'hr',
+'世':'qmm','界':'mwl','家':'jmo','朋':'bb','友':'ek',
+'問':'anh','答':'hod','告':'hrk','報':'gqno','幫':'qjks','請':'qfma','謝':'yromk',
+'喜':'grtr','愛':'bbpe','笑':'hknd',
+'車':'jj','船':'hyiv','飛':'noso',
+'電':'mben','腦':'buog','網':'vwl','手':'q','機':'dqhni',
+'食':'oinr','物':'hqpi','果':'wdj','茶':'tkd','飯':'oahe',
+'繁':'viok','傳':'ojii','統':'vfhqi','華':'kkmwt','語':'yromg','臺':'gimt','香':'hdta',
+'零':'mbty','百':'ha','千':'oh','萬':'twl','億':'ojb',
+'個':'oanr','位':'ojy','名':'nir','次':'ppn','件':'opqo','條':'lepd','種':'hdhdw',
+'在':'ks','於':'ybs','從':'oooh','向':'hbn','對':'ybok','到':'mdln','之':'ins','間':'ann','內':'wb','外':'nhd',
+'早':'ajmu','晚':'asy','午':'oh','已':'su','常':'fbsm','突':'ndqk','然':'bkf',
+'能':'biq','力':'ks','可':'rmn','要':'mni','將':'qmbl',
+'同':'bmr','不':'md','無':'otf','沒':'ebon',
+'我':'hqi','你':'oyf','他':'oph','她':'vpd',
+'這':'yyg','那':'psll','何':'opqr','任':'omy','每':'owyi','各':'heer',
+'加':'ksr','減':'eolm','增':'bgta','降':'nlep','提':'qdam','改':'oke',
+'表':'qjbv','示':'ymiym','認':'yrip','指':'qdp','出':'yn','目':'bu',
+'強':'nbmi','弱':'nmm','安':'jv','全':'omj','民':'ph',
+'軍':'hjkb','警':'sryr','救':'grok','災':'vif','助':'ksln',
+'球':'geqi','賽':'jombc','隊':'olln','分':'co','勝':'obks',
+'股':'hiav','市':'yib','升':'nl','跌':'rhhq','億':'ojb',
+'氣':'onhne','候':'opnhe','雨':'mbl','風':'hnlll','颱':'ryiv',
+};
+
+const NEWS=[
+  {src:'科技',date:'2026-07-06',title:'人工智能助力醫療診斷　準確率超越資深醫生',desc:'近年人工智能技術在醫療領域取得重大突破，最新研發的深度學習系統在診斷多種常見疾病方面，準確率已超越擁有十年以上經驗的資深醫生。研究團隊表示，系統透過分析數百萬份醫療影像資料進行訓練，能在數秒內識別早期癌症、心臟病及眼科疾病等。專家指出，人工智能並非取代醫生，而是作為強大的輔助工具，協助醫生作出更準確的臨床判斷，減少誤診情況，讓更多病人得到及時治療。'},
+  {src:'環境',date:'2026-07-05',title:'全球氣候暖化加劇　科學家警告極端天氣將更頻繁',desc:'國際氣候研究機構發表最新報告，指出全球平均氣溫在過去十年間持續上升，創下有記錄以來的最高水平。科學家警告，若各國不採取更積極的減碳措施，未來二十年內極端天氣事件，包括超強颱風、嚴重旱災及洪澇災害，將會更加頻繁及猛烈。報告建議各國政府加快淘汰化石燃料，大力發展太陽能及風能等可再生能源，並制定具體的碳中和目標，共同應對氣候危機。'},
+  {src:'教育',date:'2026-07-05',title:'本港推行新高中課程改革　加入人工智能與數據科學',desc:'教育局宣布對現行新高中課程進行全面改革，由下學年起在各中學加入人工智能基礎及數據科學兩個新學習單元。課程改革旨在裝備學生應對未來數字化社會的挑戰，培養具備批判思維及解決問題能力的新一代人才。局長表示，學校將獲撥資源購置相關教學設備，並為教師提供專業培訓，確保教學質素。家長及學生普遍歡迎改革，認為有助提升本港學生在國際上的競爭力。'},
+  {src:'健康',date:'2026-07-04',title:'研究發現每日步行萬步可降低心臟病風險三成',desc:'香港大學公共衛生學院發表最新研究成果，追蹤逾五千名市民超過五年，發現每天步行一萬步的人士，患上心臟病及中風的風險較不活動人士低約百分之三十。研究人員指出，步行是最簡單易行的有氧運動，不需特別裝備，適合各年齡層人士。他們建議市民養成步行習慣，每天分多次累積步數，例如步行上下班、午飯後散步等，對改善整體健康狀況大有裨益。'},
+  {src:'財經',date:'2026-07-04',title:'本港股市上揚　恒生指數突破三萬點大關',desc:'香港股票市場今日表現強勁，恒生指數全日上升逾四百點，成功突破三萬點心理關口，創下近兩年新高。市場分析師指出，本港股市上升主要受惠於中美貿易關係改善的消息，以及本港首季經濟數據優於預期。科技股及金融股領漲，多隻藍籌股錄得顯著升幅。成交額達千億港元以上，反映投資者信心有所恢復。分析師預期，若環球市場持續穩定，港股短期內有望維持強勢。'},
+  {src:'社會',date:'2026-07-03',title:'本港長者人口比例持續上升　安老服務需求急增',desc:'政府統計處最新數據顯示，本港六十五歲或以上長者人口已佔整體人口逾兩成，預計至二零三六年將進一步升至三成。安老服務需求因此大幅增加，安老院舍及社區照顧服務輪候時間持續延長。勞工及福利局局長表示，政府正積極研究擴大安老服務供應，包括在北部都會區預留土地興建新安老院舍，以及推廣居家安老服務，讓長者能在熟悉的社區環境中安享晚年。'},
+  {src:'科技',date:'2026-07-03',title:'電動車普及率創新高　充電基礎設施仍追不上需求',desc:'運輸署最新數字顯示，本港電動私家車登記數目突破十五萬輛，佔整體私家車總數約百分之二十五，創歷史新高。然而，充電設施的增長速度遠落後於電動車數目的增長，不少車主反映在公眾停車場難以找到充電泊位。環境及生態局表示，政府正加快在公共設施、商場及住宅屋苑安裝更多充電器，並計劃於三年內將公共充電器數目增加一倍，以配合電動車普及的趨勢。'},
+  {src:'文化',date:'2026-07-02',title:'香港書展今日開幕　逾六百出版商參展創新紀錄',desc:'一年一度的香港書展今日在灣仔會議展覽中心正式開幕，今年共有來自三十多個國家及地區的逾六百家出版商參展，創下歷屆之最。書展主題為「閱讀與創造」，設有多個專題展區，包括本地文學、兒童讀物及電子書等。文化局局長表示，閱讀是培育下一代的重要基礎，希望市民把握機會，與家人一同參觀書展，發掘好書，養成閱讀習慣。書展將連續舉辦七天，預計吸引逾百萬人次入場。'},
+  {src:'體育',date:'2026-07-02',title:'本港運動員在亞洲運動會奪得三金兩銀佳績',desc:'在剛結束的亞洲運動會中，本港代表團表現出色，共奪得三面金牌、兩面銀牌及四面銅牌，是本港有史以來在亞運會的最佳成績。金牌分別來自羽毛球混合雙打、單車計時賽及游泳項目，運動員賽後表示，多年刻苦訓練終於得到回報，感到非常高興。體育專員表示，政府將繼續加大對精英運動員的支援，提供更完善的訓練設施及資源，推動香港體育運動向更高水平發展。'},
+  {src:'飲食',date:'2026-07-01',title:'本地農業興起　市民對本土有機蔬菜需求大增',desc:'隨著市民對食物安全及健康飲食的關注日益提高，本港本地農業近年蓬勃發展，本土有機蔬菜的銷售量大幅增加。多個新界農場採用先進的溫室種植技術及滴灌系統，全年穩定供應各類新鮮蔬菜。不少超級市場及網上平台亦增設本地農產品專區，方便市民購買。農業漁業自然護理署表示，政府將繼續支持本地農業發展，協助農夫採用現代農業技術，提高生產效率及農產品質素。'},
+  {src:'交通',date:'2026-07-01',title:'港鐵北環線工程進展順利　預計明年通車',desc:'港鐵公司公布北環線建設工程最新進展，指土木工程已完成逾八成，機電安裝工作亦在有序進行中。北環線全長約十公里，設有六個車站，連接古洞至錦上路，通車後將大大改善新界西北地區的對外交通。港鐵發言人表示，工程按原定時間表推進，預計明年下半年正式通車，屆時區內居民的通勤時間將大幅縮短，有助推動北部都會區的整體發展。'},
+  {src:'環境',date:'2026-06-30',title:'本港回收業轉型升級　智能回收機遍布全港各區',desc:'環境保護署宣布，智能回收機計劃已擴展至全港十八區，市民只需掃描二維碼即可使用，將廢紙、塑膠及金屬等可回收物料投入機器，即時獲得積分獎賞。計劃推出以來，整體回收量較去年同期增加近四成，成效顯著。環保組織對計劃表示歡迎，認為以獎賞機制鼓勵市民回收是有效的推動方式，但同時呼籲政府進一步加強公眾教育，提高市民對廢物分類的認識及意識。'},
+  {src:'科技',date:'2026-06-30',title:'本港初創企業獲國際創投基金注資　推動金融科技發展',desc:'本港一家專注於跨境支付的金融科技初創企業，獲得一個國際創投基金注資五億港元，成為近年本港規模最大的初創投資交易之一。該公司研發的技術能將跨境支付時間由數天縮短至數分鐘，大幅降低手續費，深受中小企業歡迎。創新科技及工業局局長表示，今次注資是國際投資者對本港創科生態系統信心的體現，政府將繼續優化創科政策，吸引更多優質初創企業在港落戶及發展。'},
+  {src:'社會',date:'2026-06-29',title:'本港出生率創新低　政府研究推出鼓勵生育措施',desc:'政府統計處公布，本港去年整體生育率降至每名女性平均生育零點八個嬰兒，創歷史新低，遠低於人口替換水平的二點一。人口老化及低出生率問題日趨嚴峻，引發社會各界關注。勞工及福利局表示，政府正全面檢視現行家庭政策，研究包括延長育兒假期、增加兒童照顧津貼及擴大幼兒服務等措施，以減輕年輕父母的育兒負擔，從而提高生育意欲，應對人口結構轉變帶來的挑戰。'},
+  {src:'教育',date:'2026-06-29',title:'大學聯招放榜　本港頂尖大學競爭激烈',desc:'大學聯合招生辦法今日公布放榜結果，本年度共有逾四萬名學生遞交申請，競逐各大學約一萬五千個學位，競爭激烈程度較往年有所上升。醫學、法律及計算機科學等熱門學科的收生要求再創新高，部分科目的最低入學要求達到全優成績。教育界人士指出，升讀大學並非唯一出路，職業訓練及專業資歷同樣受到社會重視，鼓勵未能入讀大學的學生積極探索其他發展方向，發揮個人所長。'},
+  {src:'健康',date:'2026-06-28',title:'精神健康問題年輕化　青少年求助個案創新高',desc:'撒瑪利亞防止自殺會公布最新數據，顯示本港青少年尋求精神健康輔導的個案較三年前增加近五成，當中以中學生為主，常見問題包括學業壓力、人際關係困難及情緒失調等。心理學家指出，現代青少年面對來自學業、社交媒體及家庭的多重壓力，容易出現焦慮及抑鬱情緒。衛生署呼籲家長及學校加強關注青少年的精神健康狀況，及早識別有需要的學生，提供適切的支援及輔導服務。'},
+  {src:'財經',date:'2026-06-28',title:'樓市持續調整　中小型單位需求相對穩定',desc:'地產代理公布最新市場數據，本港住宅物業市場在過去一季整體成交量輕微下跌，整體樓價較年初回調約百分之三至五。然而，五百萬元以下的中小型單位需求依然相對穩定，首次置業人士趁價格回調積極入市。銀行業界表示，按揭申請量維持平穩，壞賬比率維持於低水平。分析師認為，在利率有望逐步回落的預期下，本港樓市料將維持平穩整固，大幅下跌的機會不大。'},
+  {src:'文化',date:'2026-06-27',title:'本地電影在國際電影節獲獎　展現香港獨特文化面貌',desc:'一部以香港舊區生活為題材的本地電影，在剛閉幕的國際電影節中榮獲最佳亞洲電影大獎，為本港電影界帶來振奮人心的喜訊。電影以細膩的鏡頭語言，記錄了一個舊式街坊社區在城市發展浪潮下的人情冷暖，感動了來自世界各地的評審及觀眾。導演表示，香港擁有獨特的文化底蘊，希望透過電影讓更多人認識和珍惜這片土地的故事，並期望本港電影業能夠繼續發展壯大。'},
+  {src:'體育',date:'2026-06-27',title:'本港舉辦國際馬拉松賽事　逾三萬人參與創紀錄',desc:'本港標準渣打馬拉松今日在維多利亞港一帶舉行，吸引逾三萬名來自本地及海外的跑手參與，創下歷年參賽人數新高。賽事全程路線途經多個香港著名地標，包括尖沙咀海濱長廊及銅鑼灣等繁華地段，讓參賽者在跑步的同時欣賞本港城市風貌。本地跑手在全馬及半馬組別均有出色表現，其中一名本地女跑手以個人最佳時間完成全馬，勇奪女子組第三名。'},
+  {src:'社會',date:'2026-06-26',title:'義工服務文化蓬勃　本港青年參與率創十年新高',desc:'義務工作發展局公布最新調查結果，顯示本港十五至二十四歲青年的義工服務參與率已達百分之四十二，創下近十年新高。青年義工服務的範疇涵蓋長者探訪、環境保護、扶貧救助及教育支援等多個領域。局長表示，青年積極參與義務工作，不僅有助社會各有需要的群體，更能培養青年的責任感及公民意識，有助建立更具凝聚力的社會。政府將繼續支持義工服務的推廣，鼓勵更多市民貢獻社區。'},
+];
+
+let articles=NEWS, cur=null, chars=[], ci=0, ok=0, bad=0, gok=0, gtot=0;
+
+function cjCount(t){let n=0;for(const c of t)if(/[\u4e00-\u9fff]/.test(c)&&CJ[c])n++;return n;}
+
+function renderNews(){
+  const g=document.getElementById('ng');
+  g.innerHTML=articles.map((a,i)=>{
+    const n=cjCount(a.title+a.desc);
+    return `<div class="nc" onclick="startPrac(${i})">
+      <div class="nc-meta"><span class="nc-tag">${a.src}</span><span>${a.date}</span><span class="nc-cnt">${n} 個練習字</span></div>
+      <div class="nc-title">${a.title}</div>
+      <div class="nc-desc">${a.desc.slice(0,160)}…</div>
+      <div class="nc-cta">▶ 點擊練習</div>
+    </div>`;
+  }).join('');
+}
+
+function startPrac(i){
+  cur=articles[i];
+  chars=[];
+  for(const c of cur.title+cur.desc)if(/[\u4e00-\u9fff]/.test(c)&&CJ[c])chars.push(c);
+  if(!chars.length){alert('沒有可練習的字');return;}
+  ci=0;ok=0;bad=0;
+  document.getElementById('news-view').style.display='none';
+  const p=document.getElementById('prac');p.style.display='';
+  document.getElementById('res').classList.remove('on');
+  showInp(true);
+  document.getElementById('hint').classList.remove('on');
+  drawChars();updProg();
+  document.getElementById('inp').value='';
+  document.getElementById('inp').className='';
+  document.getElementById('inp').focus();
+}
+
+function showInp(v){
+  ['inp','btn-ok','btn-hint','btn-skip'].forEach(id=>{
+    document.getElementById(id).style.display=v?'':'none';
+  });
+}
+
+function drawChars(){
+  const el=document.getElementById('cd');
+  const s=Math.max(0,ci-4), e=Math.min(chars.length,ci+20);
+  let h='';
+  for(let i=s;i<e;i++){
+    const c=chars[i];
+    let cls='cb';let ic='';
+    if(i<ci){cls+=' ok';ic='<div class="ic">✓</div>';}
+    else if(i===ci){cls+=' cur';ic='<div class="ic">▼</div>';}
+    const code=i<=ci?(CJ[c]||'?'):'···';
+    h+=`<div class="${cls}"><div class="ch">${c}</div><div class="cj">${code}</div>${ic}</div>`;
+  }
+  if(e<chars.length)h+=`<div style="padding:8px;color:var(--sub);font-size:12px">…還有${chars.length-e}字</div>`;
+  el.innerHTML=h;
+}
+
+function updProg(){
+  const t=chars.length;
+  document.getElementById('pf').style.width=(t?ci/t*100:0)+'%';
+  document.getElementById('pt2').textContent=ci+'/'+t;
+  document.getElementById('h-ok').textContent=gok;
+  document.getElementById('h-tot').textContent=gtot;
+  document.getElementById('h-acc').textContent=gtot?Math.round(gok/gtot*100)+'%':'—';
+}
+
+function confirm_input(){
+  if(ci>=chars.length)return;
+  const inp=document.getElementById('inp');
+  const v=inp.value.trim().toLowerCase();
+  if(!v)return;
+  const c=chars[ci];
+  const exp=CJ[c];
+  const isok=v===exp;
+  inp.className=isok?'ok':'err';
+  gtot++;
+  if(isok){ok++;gok++;setTimeout(next,180);}
+  else{bad++;setTimeout(next,650);}
+  updProg();
+}
+
+function next(){
+  ci++;
+  document.getElementById('hint').classList.remove('on');
+  document.getElementById('inp').className='';
+  if(ci>=chars.length){showResult();return;}
+  drawChars();updProg();
+  document.getElementById('inp').value='';
+  document.getElementById('inp').focus();
+}
+
+document.getElementById('btn-ok').onclick=confirm_input;
+document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')confirm_input();});
+document.getElementById('btn-skip').onclick=()=>{gtot++;bad++;next();};
+document.getElementById('btn-stop').onclick=()=>{if(ci>0)showResult();else goNews();};
+document.getElementById('btn-hint').onclick=()=>{
+  if(ci>=chars.length)return;
+  const c=chars[ci];const code=CJ[c]||'?';
+  document.getElementById('hch').textContent=c;
+  document.getElementById('hco').textContent=code.toUpperCase();
+  document.getElementById('hro').textContent=code.split('').map(k=>k.toUpperCase()+'='+(KR[k]||'?')).join(' ');
+  document.getElementById('hint').classList.add('on');
+};
+
+function showResult(){
+  const t=ok+bad;const acc=t?Math.round(ok/t*100):0;
+  document.getElementById('re').textContent=acc>=90?'🏆':acc>=70?'🎉':acc>=50?'👍':'📚';
+  document.getElementById('rt').textContent=acc>=90?'非常出色！':acc>=70?'練習完成！':acc>=50?'繼續加油！':'多加練習！';
+  document.getElementById('rok').textContent=ok;
+  document.getElementById('rwr').textContent=bad;
+  document.getElementById('rac').textContent=acc+'%';
+  document.getElementById('res').classList.add('on');
+  showInp(false);
+}
+
+function restart(){if(cur)startPrac(articles.indexOf(cur));}
+function goNews(){
+  document.getElementById('prac').style.display='none';
+  document.getElementById('news-view').style.display='';
+}
+
+// Key reference
+(function(){
+  let h='<h4>倉頡字根速查表</h4><div class="kg">';
+  for(const[k,v]of Object.entries(KR))h+=`<div class="ki"><span class="k">${k.toUpperCase()}</span><span class="v">${v}</span></div>`;
+  h+='</div>';
+  document.getElementById('keyref').innerHTML=h;
+})();
+
+// Show news immediately
+renderNews();
+</script>
+</body>
+</html>
